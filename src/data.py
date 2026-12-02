@@ -40,7 +40,8 @@ def _make_exchange() -> ccxt.Exchange:
     exchange_class = getattr(ccxt, EXCHANGE_ID)
     exchange = exchange_class({
         "enableRateLimit": True,
-        # Can Add options later if needed
+        # Honor the environment's HTTPS proxy and CA trust settings.
+        "requests_trust_env": True,
     })
     return exchange
 
